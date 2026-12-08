@@ -1,0 +1,33 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "gym-bench"
+description = "Criterion benchmarks for wickra-gym-core: rollout step throughput by observation dimension and feature-tensor precompute by dataset size."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+# On by default: forward the core's parallel (rayon) precompute. Off
+# (`--no-default-features`) benches the sequential path — the output is
+# byte-identical, so this isolates the scheduling difference.
+default = ["parallel"]
+parallel = ["wickra-gym-core/parallel"]
+
+[dependencies]
+# Path (not workspace) dep so `default-features = false` takes effect.
+wickra-gym-core = { path = "../gym-core", version = "0.2.3", default-features = false }
+serde_json.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "rollout"
+harness = false
